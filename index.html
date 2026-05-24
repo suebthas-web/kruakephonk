@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Periodontal Comprehensive Online System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #e0f2fe 0%, #e0e7ff 100%);
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-blue: #0284c7;
+            --accent-blue-hover: #0369a1;
+            
+            /* Risk Colors */
+            --low-risk: #10b981;
+            --low-risk-bg: #ecfdf5;
+            --med-risk: #f59e0b;
+            --med-risk-bg: #fffbeb;
+            --high-risk: #ef4444;
+            --high-risk-bg: #fef2f2;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: var(--primary-gradient);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-area {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            color: var(--accent-blue);
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+
+        h2 {
+            color: var(--text-main);
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* App Views Control */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Menu Grid Style */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .menu-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-card:hover {
+            border-color: var(--accent-blue);
+            background: #f0fdf4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+        }
+
+        .menu-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            color: var(--text-main);
+        }
+
+        .menu-info p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .menu-icon {
+            font-size: 24px;
+        }
+
+        /* Question Groups */
+        .question-group {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            font-size: 15px;
+            font-family: 'Sarabun', sans-serif;
+            color: var(--text-main);
+            background-color: #f8fafc;
+            outline: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        select:focus {
+            border-color: var(--accent-blue);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+        }
+
+        /* Quiz Options Style */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quiz-option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .quiz-option-label:hover {
+            border-color: var(--accent-blue);
+            background: #f0f9ff;
+        }
+
+        .quiz-option-label input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        /* Buttons */
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.2);
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: var(--accent-blue-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-container button {
+            margin-top: 0;
+            flex: 1;
+        }
+
+        .btn-secondary {
+            background-color: #64748b;
+            box-shadow: 0 4px 6px -1px rgba(100, 116, 139, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #475569;
+            box-shadow: 0 10px 15px -3px rgba(100, 116, 139, 0.3);
+        }
+
+        .btn-success {
+            background-color: #10b981;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Result Areas */
+        .result-card {
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            margin-bottom: 25px;
+        }
+
+        .score-box {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .score-display-num {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .risk_badge {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+            letter-spacing: -0.5px;
+        }
+
+        .advice {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid transparent;
+        }
+
+        .advice-text-p {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: #334155;
+            text-align: left;
+        }
+
+        .advice-title {
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: left;
+            margin-bottom: 6px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Summary Lists */
+        .summary-section {
+            margin-top: 30px;
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .summary-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 15px;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: var(--text-muted);
+            font-weight: 500;
+            max-width: 70%;
+        }
+
+        .summary-value {
+            color: var(--text-main);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* Knowledge Base Styles */
+        .knowledge-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .knowledge-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .knowledge-trigger {
+            padding: 16px;
+            font-weight: 600;
+            background: #ffffff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid transparent;
+            user-select: none;
+        }
+
+        .knowledge-trigger:hover {
+            background: #f1f5f9;
+        }
+
+        .knowledge-content {
+            padding: 18px;
+            display: none;
+            background: #ffffff;
+            font-size: 15px;
+            color: #334155;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .knowledge-item.open .knowledge-content {
+            display: block;
+        }
+
+        .knowledge-item.open .knowledge-trigger {
+            border-bottom-color: #f1f5f9;
+            background: #f0f9ff;
+            color: var(--accent-blue);
+        }
+
+        /* Quiz Feedback Styles */
+        .correct-ans {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46;
+        }
+
+        .wrong-ans {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+
+        .badge-test {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .badge-pre { background: #dbeafe; color: #1e40af; }
+        .badge-post { background: #fef3c7; color: #92400e; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER SYSTEM -->
+        <div class="header-area">
+            <h1 id="app-main-title">ระบบสุขภาพปริทันต์ครบวงจร</h1>
+            <p id="app-main-subtitle" class="subtitle">บริการคัดกรอง ให้ความรู้ และประเมินระดับความรู้ด้วยตนเอง</p>
+        </div>
+
+        <!-- ================= 1. หน้าจอหลัก (MAIN MENU) ================= -->
+        <div id="view-main-menu" class="view-section active">
+            <h2>🏠 เมนูหลักระบบบริการ</h2>
+            <div class="menu-grid">
+                <div class="menu-card" onclick="switchView('view-screening-form')">
+                    <div class="menu-info">
+                        <h3>1. แบบสอบถามคัดกรองโรคเหงือก</h3>
+                        <p>ประเมินความเสี่ยงอ้างอิงเกณฑ์ Bureesri et al. (2023)</p>
+                    </div>
+                    <div class="menu-icon">📋</div>
+                </div>
+
+                <div class="menu-card" onclick="checkHasResultBeforeView()">
+                    <div class="menu-info">
+                        <h3>2. หน้าผลการประเมินล่าสุด</h3>
+                        <p>ดูคะแนน สรุปความเสี่ยง และบันทึกผลการคัดกรอง</p>
+                    </div>
+                    <div class="menu-icon">📊</div>
+                </div>
+
+                <div class="menu-card" onclick="switchView('view-knowledge')">
+                    <div class="menu-info">
+                        <h3>3. คลังความรู้เรื่องโรคปริทันต์</h3>
+                        <p>ศึกษาหัวข้อ: โรคเหงือกคืออะไร สาเหตุ อาการ การรักษา และป้องกัน</p>
+                    </div>
+                    <div class="menu-icon">💡</div>
+                </div>
+
+                <div class="menu-card" onclick="openQuizSection()">
+                    <div class="menu-info">
+                        <h3>4. แบบทดสอบวัดความรู้</h3>
+                        <p>ระบบตรวจจับ Pre-test / Post-test อัตโนมัติ (ปรนัย 5 ข้อ)</p>
+                    </div>
+                    <div class="menu-icon">📝</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 2. หน้าแบบสอบถามคัดกรอง ================= -->
+        <div id="view-screening-form" class="view-section">
+            <h2>📋 แบบคัดกรองความเสี่ยงโรคปริทันต์</h2>
+            <p class="subtitle" style="margin-bottom: 20px;">กรุณาเลือกข้อมูลตามความเป็นจริงเพื่อระบบคำนวณที่แม่นยำ</p>
+            
+            <form id="screeningForm">
+                <div class="question-group">
+                    <label>1. อายุ (Age)</label>
+                    <select name="age" required>
+                        <option value="" disabled selected>-- กรุณาเลือกช่วงอายุ --</option>
+                        <option value="0">น้อยกว่า 40 ปี</option>
+                        <option value="2.0">40-54 ปี</option>
+                        <option value="3.5">มากกว่า 54 ปี</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label>2. เพศ (Gender)</label>
+                    <select name="gender" required>
+                        <option value="" disabled selected>-- กรุณาเลือกเพศ --</option>
+                        <option value="0">หญิง</option>
+                        <option value="1.0">ชาย</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label>3. มีเลือดออกขณะแปรงฟัน (Bleeding gums)</label>
+                    <select name="bleeding" required>
+                        <option value="" disabled selected>-- กรุณาเลือกรายการ --</option>
+                        <option value="0">ไม่มี</option>
+                        <option value="1.0">มี</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label>4. ฟันโยก (Tooth mobility)</label>
+                    <select name="mobility" required>
+                        <option value="" disabled selected>-- กรุณาเลือกรายการ --</option>
+                        <option value="0">ไม่มี</option>
+                        <option value="2.5">มี</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label>5. การประเมินสุขภาพช่องปากด้วยตนเอง</label>
+                    <select name="self" required>
+                        <option value="" disabled selected>-- กรุณาเลือกการประเมิน --</option>
+                        <option value="0">ดี/ปกติ</option>
+                        <option value="1.0">ไม่ดี</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label>6. การใช้ไหมขัดฟัน (Dental flossing)</label>
+                    <select name="floss" required>
+                        <option value="" disabled selected>-- กรุณาเลือกการใช้งาน --</option>
+                        <option value="0">ใช้สม่ำเสมอ</option>
+                        <option value="1.0">ไม่ใช้</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label>7. การตรวจฟันประจำปี (Dental check-up)</label>
+                    <select name="checkup" required>
+                        <option value="" disabled selected>-- กรุณาเลือกประวัติการตรวจ --</option>
+                        <option value="0">มากกว่าหรือเท่ากับ 1 ครั้ง/ปี</option>
+                        <option value="1.0">ไม่ตรวจฟันประจำปี</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label>8. ประวัติการวินิจฉัยโดยหมอฟัน (Diagnosis)</label>
+                    <select name="diag" required>
+                        <option value="" disabled selected>-- กรุณาเลือกประวัติ --</option>
+                        <option value="0">ไม่เคยถูกทักว่าเป็นโรคเหงือก</option>
+                        <option value="1.5">เคยถูกทักว่าเป็นโรคเหงือก</option>
+                    </select>
+                </div>
+                
+                <div class="btn-container">
+                    <button type="button" class="btn-secondary" onclick="switchView('view-main-menu')">กลับหน้าหลัก</button>
+                    <button type="button" onclick="calculateScore()">วิเคราะห์ผลลัพธ์</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ================= 3. หน้าผลประเมินคัดกรอง ================= -->
+        <div id="view-result-area" class="view-section">
+            <h2>📊 รายงานสรุปผลการคัดกรอง</h2>
+            
+            <div id="result-card-box" class="result-card">
+                <div class="score-box">
+                    คะแนนรวมของคุณคือ: <span id="score-display" class="score-display-num">0.0</span> คะแนน
+                </div>
+                <span id="risk-level" class="risk_badge"></span>
+                <div class="advice" id="advice-box">
+                    <div class="advice-title">📢 ข้อแนะนำทางการแพทย์:</div>
+                    <p id="advice-text" class="advice-text-p"></p>
+                </div>
+            </div>
+
+            <!-- ส่วนสรุปข้อมูลความเสี่ยงที่เลือก -->
+            <div class="summary-section">
+                <div class="summary-title">📉 รายละเอียดตัวแปรที่ท่านระบุ</div>
+                <div id="summary-list"></div>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" class="btn-secondary" onclick="switchView('view-main-menu')">กลับหน้าเมนูหลัก</button>
+                <button type="button" class="btn-success" onclick="saveResultData()">💾 บันทึกผลการประเมิน</button>
+            </div>
+        </div>
+
+        <!-- ================= 4. หน้าความรู้โรคเหงือก (5 หัวข้อ) ================= -->
+        <div id="view-knowledge" class="view-section">
+            <h2>💡 คลังความรู้เรื่องโรคปริทันต์ (Periodontal Disease)</h2>
+            <p class="subtitle" style="margin-bottom: 20px;">กรุณาศึกษาเนื้อหาทั้ง 5 หัวข้อด้านล่างนี้เพื่อสร้างความเข้าใจที่ถูกต้อง</p>
+            
+            <div class="knowledge-accordion">
+                <!-- หัวข้อ 1 -->
+                <div class="knowledge-item">
+                    <div class="knowledge-trigger" onclick="toggleAccordion(this)">1. โรคเหงือก (โรคปริทันต์) คืออะไร? <span>▼</span></div>
+                    <div class="knowledge-content">
+                        โรคปริทันต์ หรือที่เรียกกันทั่วไปว่า "โรคเหงือกอักเสบ" และ "รำมะนาด" คือ การอักเสบติดเชื้อของเหงือกและโครงสร้างโดยรอบที่ช่วยพยุงฟัน (ได้แก่ เนื้อเยื่อปริทันต์, เคลือบรากฟัน และกระดูกเบ้าฟัน) หากปล่อยทิ้งไว้ไม่รักษา การทำลายจะลกลามทำให้สูญเสียฟันในที่สุด
+                    </div>
+                </div>
+                <!-- หัวข้อ 2 -->
+                <div class="knowledge-item">
+                    <div class="knowledge-trigger" onclick="toggleAccordion(this)">2. สาเหตุสำคัญการเกิดโรค <span>▼</span></div>
+                    <div class="knowledge-content">
+                        สาเหตุหลักเกิดจาก <strong>คราบจุลินทรีย์ (Plaque)</strong> หรือแผ่นคราบแบคทีเรียที่สะสมอยู่ตามคอฟัน หากทำความสะอาดไม่หมด แผ่นคราบนี้จะแข็งตัวกลายเป็น <strong>หินปูน (Tartar)</strong> ซึ่งเป็นที่เกาะอย่างดีของเชื้อโรคและปล่อยสารพิษออกมากระตุ้นให้เกิดกระบวนการอักเสบของเหงือก ปัจจัยร่วมอื่นๆ ได้แก่ การสูบบุหรี่ โรคเบาหวาน พันธุกรรม และการเปลี่ยนแปลงของฮอร์โมน
+                    </div>
+                </div>
+                <!-- หัวข้อ 3 -->
+                <div class="knowledge-item">
+                    <div class="knowledge-trigger" onclick="toggleAccordion(this)">3. สัญญาณและอาการเตือน <span>▼</span></div>
+                    <div class="knowledge-content">
+                        <ul>
+                            <li>มีเลือดออกง่ายขณะแปรงฟันหรือเคี้ยวอาหาร</li>
+                            <li>เหงือกมีสีแดงจัด บวมโต หรือนิ่มน่วม แทนที่จะเป็นสีชมพูแน่น</li>
+                            <li>มีกลิ่นปากเรื้อรัง หรือมีรสชาติแปลกๆ ในปาก</li>
+                            <li>เหงือกร่นทำให้มองเห็นตัวฟันยาวขึ้น หรือมีอาการเสียวฟัน</li>
+                            <li>ฟันเริ่มห่าง ฟันโยก หรือเคี้ยวอาหารเจ็บ</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- หัวข้อ 4 -->
+                <div class="knowledge-item">
+                    <div class="knowledge-trigger" onclick="toggleAccordion(this)">4. แนวทางการรักษาทางการแพทย์ <span>▼</span></div>
+                    <div class="knowledge-content">
+                        การรักษาขึ้นอยู่กับความรุนแรงของโรค:
+                        <br>1. <strong>ระยะแรก (เหงือกอักเสบ):</strong> รักษาด้วยการขูดหินปูน (Scaling) และขัดฟัน ร่วมกับการปรับพฤติกรรมการดูแลช่องปาก
+                        <br>2. <strong>ระยะลุกลาม (พีริออนทิสติส):</strong> ต้องรักษาด้วยการเกลารากฟัน (Root Planing) เพื่อลบความขรุขระและคราบเชื้อโรคใต้เหงือก
+                        <br>3. <strong>ระยะรุนแรงมาก:</strong> อาจจำเป็นต้องผ่าตัดเหงือก (Periodontal Surgery) หรือปลูกกระดูกเบ้าฟันร่วมด้วย
+                    </div>
+                </div>
+                <!-- หัวข้อ 5 -->
+                <div class="knowledge-item">
+                    <div class="knowledge-trigger" onclick="toggleAccordion(this)">5. วิธีการป้องกันที่ถูกต้อง <span>▼</span></div>
+                    <div class="knowledge-content">
+                        <ul>
+                            <li>แปรงฟันอย่างถูกวิธี อย่างน้อยวันละ 2 ครั้ง (เช้าและก่อนนอน) ด้วยยาสีฟันผสมฟลูออไรด์</li>
+                            <li><strong>ต้องใช้ไหมขัดฟัน (Dental Floss)</strong> หรือแปรงซอกฟันทุกวัน เพื่อขจัดคราบจุลินทรีย์ที่แปรงฟันเข้าไม่ถึง</li>
+                            <li>พบทันตแพทย์เพื่อตรวจสุขภาพช่องปากและขูดหินปูนทุกๆ 6 เดือน</li>
+                            <li>หลีกเลี่ยงการสูบบุหรี่และการเคี้ยวหมากยาสูบ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-container" style="margin-top:25px;">
+                <button type="button" class="btn-secondary" onclick="switchView('view-main-menu')">กลับหน้าหลัก</button>
+                <button type="button" onclick="goToQuizAfterRead()">ไปทำแบบทดสอบความรู้ 📝</button>
+            </button>
+        </div>
+
+        <!-- ================= 5. หน้าแบบทดสอบความรู้ (Pre/Post-test) ================= -->
+        <div id="view-quiz-section" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 20px;">
+                <h2 style="border-bottom:none; margin-bottom:0; padding-bottom:0;">📝 แบบทดสอบความรู้เรื่องโรคเหงือก</h2>
+                <span id="test-type-badge" class="badge-test badge-pre">Pre-test</span>
+            </div>
+            
+            <form id="quizForm">
+                <!-- ข้อ 1 -->
+                <div class="question-group">
+                    <label>1. สาเหตุหลักที่แท้จริงของการเกิดโรคปริทันต์ (โรคเหงือก) คืออะไร?</label>
+                    <div class="quiz-options">
+                        <label class="quiz-option-label"><input type="radio" name="q1" value="A"> A. การรับประทานของเผ็ดจัด</label>
+                        <label class="quiz-option-label"><input type="radio" name="q1" value="B"> B. การสะสมของคราบจุลินทรีย์และหินปูน</label>
+                        <label class="quiz-option-label"><input type="radio" name="q1" value="C"> C. ร่างกายขาดวิตามินซีอย่างรุนแรง</label>
+                    </div>
+                </div>
+                <!-- ข้อ 2 -->
+                <div class="question-group">
+                    <label>2. สัญญาณเตือนในระยะแรกสุดของโรคเหงือกอักเสบคือข้อใด?</label>
+                    <div class="quiz-options">
+                        <label class="quiz-option-label"><input type="radio" name="q2" value="A"> A. ฟันโยกจนเคี้ยวอาหารไม่ได้</label>
+                        <label class="quiz-option-label"><input type="radio" name="q2" value="B"> B. มีเลือดออกขณะแปรงฟัน</label>
+                        <label class="quiz-option-label"><input type="radio" name="q2" value="C"> C. มีหนองไหลรอบๆ คอฟัน</label>
+                    </div>
+                </div>
+                <!-- ข้อ 3 -->
+                <div class="question-group">
+                    <label>3. พฤติกรรมใดในชีวิตประจำวันที่ช่วยทำความสะอาดซอกฟันที่แปรงฟันเข้าไม่ถึงได้ดีที่สุด?</label>
+                    <div class="quiz-options">
+                        <label class="quiz-option-label"><input type="radio" name="q3" value="A"> A. การใช้ไหมขัดฟันอย่างถูกวิธีทุกวัน</label>
+                        <label class="quiz-option-label"><input type="radio" name="q3" value="B"> B. การบ้วนปากด้วยน้ำเกลือเข้มข้น</label>
+                        <label class="quiz-option-label"><input type="radio" name="q3" value="C"> C. การใช้ไม้จิ้มฟันแคะหลังอาหารทุกมื้อ</label>
+                    </div>
+                </div>
+                <!-- ข้อ 4 -->
+                <div class="question-group">
+                    <label>4. หากโรคปริทันต์ลุกลามจนกระดูกเบ้าฟันถูกทำลายอย่างรุนแรง จะส่งผลอย่างไรต่อฟัน?</label>
+                    <div class="quiz-options">
+                        <label class="quiz-option-label"><input type="radio" name="q4" value="A"> A. สีฟันจะขาวขึ้นกว่าปกติ</label>
+                        <label class="quiz-option-label"><input type="radio" name="q4" value="B"> B. ฟันจะผุเร็วยิ่งขึ้น</label>
+                        <label class="quiz-option-label"><input type="radio" name="q4" value="C"> C. ฟันโยกและอาจต้องถูกถอนฟันออกไป</label>
+                    </div>
+                </div>
+                <!-- ข้อ 5 -->
+                <div class="question-group">
+                    <label>5. บุคคลทั่วไปควรไปพบทันตแพทย์เพื่อตรวจสุขภาพเหงือกและขูดหินปูนบ่อยแค่ไหน?</label>
+                    <div class="quiz-options">
+                        <label class="quiz-option-label"><input type="radio" name="q5" value="A"> A. ทุกๆ 6 เดือน หรืออย่างน้อยปีละ 1 ครั้ง</label>
+                        <label class="quiz-option-label"><input type="radio" name="q5" value="B"> B. เฉพาะตอนที่มีอาการปวดฟันจนทนไม่ไหว</label>
+                        <label class="quiz-option-label"><input type="radio" name="q5" value="C"> C. ทุกๆ 3 ปี</label>
+                    </div>
+                </div>
+
+                <div id="quiz-result-summary" class="summary-section" style="display:none; margin-bottom: 20px;">
+                    <div class="summary-title" id="quiz-summary-title">📈 สรุปคะแนนทดสอบความรู้</div>
+                    <div id="quiz-score-details"></div>
+                </div>
+
+                <div class="btn-container">
+                    <button type="button" class="btn-secondary" onclick="switchView('view-main-menu')">กลับหน้าหลัก</button>
+                    <button type="button" id="btn-submit-quiz" onclick="checkQuizAnswers()">ส่งกระดาษคำตอบและดูเฉลย</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- ================= SYSTEM JAVASCRIPT CONTROL ================= -->
+    <script>
+        // Global States ของระบบเพื่อเช็คเงื่อนไขต่างๆ
+        let hasScreeningResult = false; 
+        let hasReadKnowledge = false; 
+        let preTestScore = null;
+        let postTestScore = null;
+        
+        // เฉลยคำตอบแบบทดสอบความรู้
+        const quizAnswers = { q1: 'B', q2: 'B', q3: 'A', q4: 'C', q5: 'A' };
+
+        // ฟังก์ชันสลับหน้าจอ (View Controller)
+        function switchView(viewId) {
+            // ซ่อนทุกหน้าจอ
+            document.querySelectorAll('.view-section').forEach(view => {
+                view.classList.remove('active');
+            });
+            // แสดงเฉพาะหน้าจอที่เลือก
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+
+            // ปรับหัวข้อใหญ่ของระบบตามหน้าจอที่แสดง
+            const mainTitle = document.getElementById('app-main-title');
+            const mainSubtitle = document.getElementById('app-main-subtitle');
+            
+            if (viewId === 'view-main-menu') {
+                mainTitle.innerText = "ระบบสุขภาพปริทันต์ครบวงจร";
+                mainSubtitle.innerText = "บริการคัดกรอง ให้ความรู้ และประเมินระดับความรู้ด้วยตนเอง";
+            } else if (viewId === 'view-screening-form') {
+                mainTitle.innerText = "ระบบคัดกรองโรคปริทันต์ออนไลน์";
+                mainSubtitle.innerText = "แบบประเมินความเสี่ยงสุขภาพเหงือกและช่องปากเบื้องต้นด้วยตนเอง";
+            } else if (viewId === 'view-result-area') {
+                mainTitle.innerText = "ผลการวิเคราะห์ความเสี่ยง";
+                mainSubtitle.innerText = "รายงานสรุปผลการคัดกรองโรคปริทันต์รายบุคคล";
+            } else if (viewId === 'view-knowledge') {
+                mainTitle.innerText = "ศูนย์ให้ความรู้ทันตสุขศึกษา";
+                mainSubtitle.innerText = "เนื้อหาความรู้เพื่อการดูแลเหงือกและฟันอย่างถูกวิธี";
+                hasReadKnowledge = true; // มาร์คว่าผู้ใช้อ่านความรู้แล้ว
+            } else if (viewId === 'view-quiz-section') {
+                mainTitle.innerText = "ระบบประเมินความรู้ส่วนบุคคล";
+                mainSubtitle.innerText = "แบบทดสอบวัดระดับความรู้เรื่องโรคปริทันต์อักเสบ";
+            }
+        }
+
+        // เช็คความปลอดภัย: ถ้าผู้ใช้ยังไม่เคยทำแบบประเมิน จะไม่ยอมให้เปิดหน้าผลประเมินเปล่าๆ
+        function checkHasResultBeforeView() {
+            if (hasScreeningResult) {
+                switchView('view-result-area');
+            } else {
+                alert("📢 ท่านยังไม่มีข้อมูลการคัดกรองในระบบในเซสชันนี้ กรุณาทำแบบสอบถามคัดกรองก่อนครับ ระบบจึงจะสามารถแสดงหน้ารายงานผลได้");
+                switchView('view-screening-form');
+            }
+        }
+
+        // ควบคุมระบบเปิด-ปิด Accordion หน้าความรู้
+        function toggleAccordion(element) {
+            const item = element.parentElement;
+            const isOpen = item.classList.contains('open');
+            
+            // ปิดตัวอื่นทั้งหมดก่อน (Optional - เพื่อความระเบียบ)
+            document.querySelectorAll('.knowledge-item').forEach(el => el.classList.remove('open'));
+            
+            if (!isOpen) {
+                item.classList.add('open');
+                element.querySelector('span').innerText = '▲';
+            } else {
+                element.querySelector('span').innerText = '▼';
+            }
+        }
+
+        // ฟังก์ชันเมื่อกดย้ายจากหน้าอ่านหนังสือไปทำควิซ
+        function goToQuizAfterRead() {
+            hasReadKnowledge = true;
+            openQuizSection();
+        }
+
+        // ================= ฟังก์ชันส่วนที่ 2-3: คำนวณและประมวลผลโรคเหงือก =================
+        function calculateScore(){
+            const form = document.getElementById('screeningForm');
+
+            if (!form.checkValidity()) {
+                alert("กรุณาตอบแบบคัดกรองให้ครบทุกข้อก่อนประมวลผลครับ");
+                form.reportValidity();
+                return;
+            }
+
+            let totalScore = 0;
+            const summaryList = document.getElementById('summary-list');
+            summaryList.innerHTML = ''; // ล้างข้อมูลเก่า
+
+            const selects = form.querySelectorAll('select');
+            selects.forEach((select) => {
+                totalScore += parseFloat(select.value);
+                
+                const labelText = select.closest('.question-group').querySelector('label').innerText;
+                const selectedText = select.options[select.selectedIndex].text;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'summary-item';
+                itemDiv.innerHTML = `
+                    <span class="summary-label">${labelText}</span>
+                    <span class="summary-value">${selectedText}</span>
+                `;
+                summaryList.appendChild(itemDiv);
+            });
+
+            // เปิดสเตตัสว่ามีผลลัพธ์แล้ว
+            hasScreeningResult = true;
+
+            // จัดการ UI แสดงผลลัพธ์ตามคะแนน
+            const resultCardBox = document.getElementById('result-card-box');
+            const riskLevel = document.getElementById('risk-level');
+            const scoreDisplay = document.getElementById('score-display');
+            const adviceText = document.getElementById('advice-text');
+            const adviceBox = document.getElementById('advice-box');
+            
+            scoreDisplay.innerText = totalScore.toFixed(1);
+
+            // เงื่อนไขการแบ่งระดับความรุนแรง 3 ระดับ
+            if(totalScore < 4.5){
+                riskLevel.innerText = "😊 เสี่ยงต่ำ (No/Mild)";
+                riskLevel.style.color = "var(--low-risk)";
+                resultCardBox.style.backgroundColor = "var(--low-risk-bg)";
+                resultCardBox.style.borderColor = "var(--low-risk)";
+                adviceBox.style.borderLeftColor = "var(--low-risk)";
+                adviceText.innerText = "ดูแลทำความสะอาดช่องปากด้วยตนเองอย่างถูกวิธีต่อไป ใช้ไหมขัดฟันเป็นประจำ และควรพบทันตแพทย์เพื่อตรวจสุขภาพฟันและขูดหินปูนทุกๆ 6 เดือนครับ";
+            } else if(totalScore >= 4.5 && totalScore <= 7){
+                riskLevel.innerText = "⚠️ เสี่ยงปานกลาง (Moderate)";
+                riskLevel.style.color = "var(--med-risk)";
+                resultCardBox.style.backgroundColor = "var(--med-risk-bg)";
+                resultCardBox.style.borderColor = "var(--med-risk)";
+                adviceBox.style.borderLeftColor = "var(--med-risk)";
+                adviceText.innerText = "ควรนัดหมายพบทันตแพทย์ในสถานพยาบาลเพื่อตรวจร่องลึกปริทันต์โดยละเอียด เหงือกของคุณอาจเริ่มมีการอักเสบและจำเป็นต้องได้รับการรักษา เช่น การขูดหินปูน หรือการเกลารากฟัน";
+            } else {
+                riskLevel.innerText = "🚨 เสี่ยงสูง (Severe)";
+                riskLevel.style.color = "var(--high-risk)";
+                resultCardBox.style.backgroundColor = "var(--high-risk-bg)";
+                resultCardBox.style.borderColor = "var(--high-risk)";
+                adviceBox.style.borderLeftColor = "var(--high-risk)";
+                adviceText.innerText = "ควรพบทันตแพทย์เฉพาะทางโรคเหงือก (ปริทันตแพทย์) โดยเร็วที่สุด เนื่องจากคุณมีสัญญาณเสี่ยงที่จะสูญเสียฟันหากปล่อยทิ้งไว้โดยไม่ได้รับการรักษาอย่างทันท่วงที"; 
+            }
+
+            // ย้ายมุมมองไปหน้าผลลัพธ์ทันที
+            switchView('view-result-area');
+        }
+
+        // ฟังก์ชันกดบันทึกข้อมูล (ปุ่มเซฟความต้องการข้อ 3)
+        function saveResultData() {
+            const currentScore = document.getElementById('score-display').innerText;
+            const currentRisk = document.getElementById('risk-level').innerText;
+            
+            // จำลองการจัดเก็บข้อมูลเข้าสู่ระบบบราวเซอร์
+            const logData = {
+                score: currentScore,
+                risk: currentRisk,
+                timestamp: new Date().toLocaleString('th-TH')
+            };
+            
+            localStorage.setItem('last_periodontal_test', JSON.stringify(logData));
+            alert(`💾 ระบบทำการบันทึกข้อมูลสำเร็จ!\nคะแนน: ${currentScore}\nระดับความเสี่ยง: ${currentRisk}\nเวลาบันทึก: ${logData.timestamp}\n(สามารถนำข้อมูลนี้ไปอ้างอิงตอนพบทันตแพทย์ได้)`);
+        }
+
+        // ================= ฟังก์ชันส่วนที่ 5: ระบบ Auto-detect Pre/Post Test และตรวจข้อสอบ =================
+        function openQuizSection() {
+            const badge = document.getElementById('test-type-badge');
+            
+            // ล้างหน้าตาฟอร์มทำข้อสอบเก่าก่อนหน้า หากมีการส่งคำตอบไปแล้ว
+            document.getElementById('quiz-result-summary').style.display = 'none';
+            document.getElementById('btn-submit-quiz').style.display = 'block';
+            document.querySelectorAll('.quiz-option-label').forEach(label => {
+                label.className = 'quiz-option-label'; 
+            });
+
+            // ตรวจจับระบบอัตโนมัติ (Auto-detect Logic):
+            // หากยังไม่ได้ไปหน้าอ่านความรู้เลย -> Pre-test แต่ถ้าเคยกดเข้าหน้าความรู้แล้ว -> Post-test
+            if (!hasReadKnowledge) {
+                badge.innerText = "Pre-test (ก่อนเรียนรู้)";
+                badge.className = "badge-test badge-pre";
+            } else {
+                badge.innerText = "Post-test (หลังเรียนรู้)";
+                badge.className = "badge-test badge-post";
+            }
+
+            switchView('view-quiz-section');
+        }
+
+        function checkQuizAnswers() {
+            const form = document.getElementById('quizForm');
+            let score = 0;
+            let allAnswered = true;
+
+            // ตรวจสอบว่าทำครบทุกข้อไหม
+            for (let i = 1; i <= 5; i++) {
+                const checkedOption = form.querySelector(`input[name="q${i}"]:checked`);
+                if (!checkedOption) {
+                    allAnswered = false;
+                    break;
+                }
+            }
+
+            if (!allAnswered) {
+                alert("❌ กรุณาตอบคำถามให้ครบทั้ง 5 ข้อก่อนส่งคำตอบครับ");
+                return;
+            }
+
+            // ประมวลผลและทำไฮไลท์สีเฉลย
+            for (let i = 1; i <= 5; i++) {
+                const options = form.querySelectorAll(`input[name="q${i}"]`);
+                const correctAnswer = quizAnswers[`q${i}`];
+                
+                options.forEach(opt => {
+                    const parentLabel = opt.parentElement;
+                    
+                    if (opt.checked) {
+                        if (opt.value === correctAnswer) {
+                            score++;
+                            parentLabel.classList.add('correct-ans'); // ถูกเป็นสีเขียว
+                        } else {
+                            parentLabel.classList.add('wrong-ans'); // เลือกผิดเป็นสีแดง
+                        }
+                    } else {
+                        // ไฮไลท์สีเขียวจางข้อที่ถูกต้องจริง เพื่อให้ผู้ใช้รู้เฉลย
+                        if (opt.value === correctAnswer) {
+                            parentLabel.classList.add('correct-ans');
+                        }
+                    }
+                });
+            }
+
+            // ตรวจสอบประเภทและจัดเก็บคะแนนแยกระหว่าง Pre และ Post
+            const isPreTest = !hasReadKnowledge;
+            if (isPreTest) {
+                preTestScore = score;
+            } else {
+                postTestScore = score;
+            }
+
+            // แสดงส่วนสรุปคะแนน
+            document.getElementById('btn-submit-quiz').style.display = 'none'; // ซ่อนปุ่มส่ง
+            const resultSummary = document.getElementById('quiz-result-summary');
+            const scoreDetails = document.getElementById('quiz-score-details');
+            
+            resultSummary.style.display = 'block';
+            
+            let summaryHTML = `<p style="font-size:18px;">คุณทำคะแนนในรอบนี้ได้: <strong>${score} / 5</strong> คะแนน</p>`;
+            
+            // แสดงผลเปรียบเทียบความก้าวหน้าหากมีการทำครบทั้งคู่
+            summaryHTML += `<hr style="border:none; border-top: 1px solid #e2e8f0; margin:15px 0;">`;
+            summaryHTML += `<p style="margin: 5px 0;">📊 <strong>สถิติทดสอบของคุณในระบบ:</strong></p>`;
+            summaryHTML += `<p style="margin: 5px 0;">• คะแนนก่อนเรียนรู้ (Pre-test): ${preTestScore !== null ? preTestScore + ' / 5' : 'ยังไม่ได้ทดสอบ'}</p>`;
+            summaryHTML += `<p style="margin: 5px 0;">• คะแนนหลังเรียนรู้ (Post-test): ${postTestScore !== null ? postTestScore + ' / 5' : 'ยังไม่ได้ทดสอบ'}</p>`;
+            
+            if (preTestScore !== null && postTestScore !== null) {
+                const diff = postTestScore - preTestScore;
+                if(diff > 0) {
+                    summaryHTML += `<p style="color:#10b981; font-weight:700; margin-top:10px;">🎉 ยอดเยี่ยมมาก! พัฒนาการความรู้ของคุณเพิ่มขึ้น +${diff} คะแนน</p>`;
+                } else if(diff === 0 && postTestScore === 5) {
+                    summaryHTML += `<p style="color:#10b981; font-weight:700; margin-top:10px;">🌟 คุณมีความรู้เต็มเปี่ยมทั้งสองรอบแบบประเมินครับ!</p>`;
+                } else {
+                    summaryHTML += `<p style="color:#64748b; font-weight:700; margin-top:10px;">💡 แนะนำให้อ่านทบทวนเนื้อหาคลังความรู้เพิ่มเติมเพื่อคะแนนที่ดียิ่งขึ้นในอนาคตครับ</p>`;
+                }
+            } else if (isPreTest) {
+                summaryHTML += `<p style="color:var(--accent-blue); margin-top:10px;">👉 แนะนำให้ไปที่เมนู <strong>"3. คลังความรู้เรื่องโรคปริทันต์"</strong> เพื่อศึกษาเนื้อหา และกลับมาทำแบบทดสอบ (Post-test) อีกครั้งครับ</p>`;
+            }
+
+            scoreDetails.innerHTML = summaryHTML;
+            window.scrollTo({top: document.getElementById('quiz-result-summary').offsetTop, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
